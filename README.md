@@ -1,5 +1,14 @@
 # FPLimit · 指纹上限解锁
 
+> ## ⚠️ 已废弃 · 不可用 · 仅供参考
+>
+> 本模块**无法真正突破 5 枚指纹上限**。软件层两道闸门（设置页按钮、system_server 的
+> `hasReachedEnrollmentLimit()`）确实可以被放行，但录入最后一帧保存模板时会被
+> **TEE（Trustonic TA）** 以 `errno=259` 拒绝——上限是 TA 里写死的模板槽位数，Android 侧绕不过去。
+> 详见下文「实测结论」。
+>
+> 仓库与 APK 仅作为逆向过程记录保留，**不要期待可用性**，不建议再刷入或跟进。
+
 独立 LSPosed 模块（包名 `com.hanson.fplimit`），用于解除 ColorOS / OPlus 机型「最多 5 枚指纹」的限制，
 可与 OShin 共存，不需要修改或跟随 OShin 的更新。
 
